@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arogya Mitra - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="utils.js" defer></script> 
+    <style>
+        /* Shared Styles */
+        .teal-primary { background-color: #00A389; }
+        .teal-text { color: #00A389; }
+        .green-cta { background-color: #5BC0BE; }
+        body { background-color: #f7f7f7; }
+
+        /* Navigation Styles */
+        .nav-link { cursor: pointer; padding: 0.75rem 1rem; transition: all 0.2s; display: flex; align-items: center; border-radius: 0.5rem; }
+        .nav-link:hover { background-color: #e0f2f2; color: #00A389; }
+        .active-link { background-color: #e0f2f2; color: #00A389; font-weight: 600; border-bottom: 3px solid #00A389; }
+        
+        /* Fixed Footer and Icons */
+        .emergency-icon { background-color: #DC2626; transition: all 0.3s; }
+        .emergency-icon:hover { background-color: #B91C1C; transform: scale(1.1) rotate(-5deg); }
+    </style>
+</head>
+<body class="font-sans">
+    <header class="bg-white shadow-lg sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center border-b border-gray-100">
+            <h1 class="text-3xl font-extrabold text-teal-text tracking-wider">Arogya Mitra</h1>
+            
+            <div id="langSelectorGroup" class="flex p-1 border border-gray-300 rounded-xl bg-white shadow-inner">
+                <button data-lang-switch="en" class="text-sm py-1 px-4 rounded-lg hover:bg-gray-100 font-medium">EN</button>
+                <button data-lang-switch="hi" class="text-sm py-1 px-4 rounded-lg hover:bg-gray-100 font-medium">HI</button>
+                <button data-lang-switch="mr" class="text-sm py-1 px-4 rounded-lg hover:bg-gray-100 font-medium">MR</button>
+            </div>
+        </div>
+        
+        <nav class="bg-white border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-2 overflow-x-auto py-2">
+                <a id="nav-home" href="#home" class="nav-link" data-key="HOME" data-page="home"><svg class="w-5 h-5 mr-2" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg><span class="whitespace-nowrap">Home</span></a>
+                <a id="nav-disease" href="#disease" class="nav-link" data-key="DISEASE_AZ" data-page="disease"><svg class="w-5 h-5 mr-2" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0 4H7v-2h10v2z" fill="currentColor"/></svg><span class="whitespace-nowrap">Disease A-Z</span></a>
+                <a id="nav-wellness" href="#wellness" class="nav-link" data-key="WELLNESS" data-page="wellness"><svg class="w-5 h-5 mr-2" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg><span class="whitespace-nowrap">Prevention & Wellness</span></a>
+                <a id="nav-vaccination" href="#vaccination" class="nav-link" data-key="VACCINATION" data-page="vaccination"><svg class="w-5 h-5 mr-2" viewBox="0 0 24 24"><path d="M22 10v10c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2zm-7-4H9V4h6v2zM7 14h2v2H7z" fill="currentColor"/></svg><span class="whitespace-nowrap">Vaccination Hub</span></a>
+                <a id="nav-firstaid" href="#firstaid" class="nav-link" data-key="FIRST_AID" data-page="firstaid"><svg class="w-5 h-5 mr-2" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-4H7V9h4V5h2v4h4v2h-4v4z" fill="currentColor"/></svg><span class="whitespace-nowrap">First-Aid & Home Care</span></a>
+                <a id="nav-govt" href="#govt" class="nav-link" data-key="GOVT_RES" data-page="govt"><svg class="w-5 h-5 mr-2" viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z" fill="currentColor"/></svg><span class="whitespace-nowrap">Govt. Resources</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        <div id="contentArea">
+            </div>
+    </main>
+    
+    <button id="emergencyIcon" class="emergency-icon fixed bottom-8 left-8 w-16 h-16 rounded-full text-white shadow-2xl flex items-center justify-center z-30" title="Submit Health Problem to Hospital">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+    </button>
+    
+    <button id="chatIcon" class="fixed bottom-8 right-8 w-16 h-16 rounded-full teal-primary text-white shadow-2xl flex items-center justify-center hover:scale-110 transition-transform duration-300 z-30">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M3 20h18a2 2 0 002-2V8a2 2 0 00-2-2H3a2 2 0 00-2 2v10a2 2 0 002 2zM12 12V4" />
+        </svg>
+    </button>
+
+    <div id="chatModal" class="fixed inset-0 bg-gray-900 bg-opacity-70 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg h-5/6 flex flex-col transform transition-all duration-300">
+            
+            <div class="bg-red-600 text-white p-3 text-center text-sm font-extrabold rounded-t-xl flex justify-center items-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <div class="tracking-wide">
+                    <span data-key="DISCLAIMER_HEADER">GUIDANCE ONLY. NOT A DOCTOR'S ADVICE.</span>
+                    <span class="block text-xs font-normal opacity-90">For Medical Emergency, Call: 108.</span>
+                </div>
+            </div>
+            
+            <header class="p-4 flex justify-between items-center border-b">
+                <h3 class="text-xl font-bold text-teal-text" data-key="CHAT_TITLE">Arogya Mitra Chat</h3>
+                <button id="closeChat" class="text-gray-500 hover:text-red-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </header>
+
+            <div id="chatHistory" class="flex-1 overflow-y-auto p-4 space-y-4">
+                </div>
+
+            <div class="p-4 border-t">
+                <form id="chatForm" class="flex space-x-3">
+                    <input type="text" id="chatInput" placeholder="Ask about symptoms or health tips..." class="flex-1 border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-teal-200 focus:border-teal-primary text-base shadow-inner">
+                    
+                    <button type="button" id="voiceCommand" class="bg-gray-200 text-gray-700 p-3 rounded-lg shadow-md hover:bg-teal-100 transition duration-200" title="Start Voice Input">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v3a2 2 0 01-2 2H5a2 2 0 01-2-2v-3a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2m-7 13v-3"/></svg>
+                    </button>
+
+                    <button type="button" id="cursorSuggest" class="bg-gray-200 text-gray-700 p-3 rounded-lg shadow-md hover:bg-teal-100 transition duration-200" title="AI Suggestion">
+                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13l-3 3m0 0l-3-3m3 3V8m0 0V8m-3 8h6a2 2 0 002-2V6a2 2 0 00-2-2H9a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </button>
+
+                    <button type="submit" class="green-cta text-white p-3 rounded-lg shadow-md hover:opacity-90 transition duration-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l.487-.487V11a1 1 0 112 0v5.875l4.636-4.636A1 1 0 0012 12h5a1 1 0 000-2h-3.618l3.1-3.1a1 1 0 00-1.414-1.414L10.894 2.553z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

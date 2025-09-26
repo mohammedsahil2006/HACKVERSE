@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arogya Mitra - Welcome</title>
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <style>
+        /* Modernized Color Palette & Styles */
+        .teal-primary { background-color: #00A389; }
+        .teal-text { color: #00A389; }
+        .green-cta { background-color: #5BC0BE; }
+        .green-cta:hover { background-color: #4AA09E; }
+        body { background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%); }
+        .login-card { 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .lang-card { 
+            border: 3px solid transparent; 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: linear-gradient(180deg, #f0fdfa 0%, #e0f2f2 100%);
+        }
+        .lang-card.selected { 
+            border-color: #00A389; 
+            transform: translateY(-4px) scale(1.03); 
+            box-shadow: 0 10px 20px rgba(0, 163, 137, 0.3);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+    <div class="w-full max-w-xl p-10 space-y-8 login-card">
+        <div class="text-center pb-4 border-b border-gray-200">
+            <h1 class="text-5xl font-extrabold text-teal-text tracking-tighter">Arogya Mitra</h1>
+            <p class="mt-2 text-xl text-gray-500 font-light">Your Trusted AI Health Guide</p>
+        </div>
+
+        <h2 class="text-2xl font-semibold text-gray-800 border-l-4 border-[#00A389] pl-4">1. Select Language</h2>
+        <div id="languageSelectorContainer" class="flex justify-between space-x-4">
+            <div data-lang="en" class="lang-card flex-1 p-5 text-center cursor-pointer rounded-xl hover:shadow-lg">
+                <p class="font-bold text-lg text-gray-800">English</p>
+                <p class="text-sm text-gray-600">English</p>
+            </div>
+            <div data-lang="hi" class="lang-card flex-1 p-5 text-center cursor-pointer rounded-xl hover:shadow-lg">
+                <p class="font-bold text-xl text-teal-text">हिन्दी</p>
+                <p class="text-sm text-gray-600">Hindi</p>
+            </div>
+            <div data-lang="mr" class="lang-card flex-1 p-5 text-center cursor-pointer rounded-xl hover:shadow-lg">
+                <p class="font-bold text-xl text-teal-text">मराठी</p>
+                <p class="text-sm text-gray-600">Marathi</p>
+            </div>
+        </div>
+        <p id="langError" class="text-red-500 text-sm hidden">⚠️ Please select a language to proceed.</p>
+
+        <h2 class="text-2xl font-semibold text-gray-800 border-l-4 border-[#00A389] pl-4 pt-4">2. Enter Details</h2>
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label for="name" class="block text-base font-medium text-gray-700">Full Name</label>
+                <input type="text" id="name" required class="mt-1 block w-full border-2 border-gray-200 rounded-xl shadow-inner p-3 focus:border-[#00A389] focus:ring-2 focus:ring-teal-200">
+            </div>
+            <div>
+                <label for="phone" class="block text-base font-medium text-gray-700">Phone Number (+91)</label>
+                <div class="mt-1 flex rounded-xl shadow-inner">
+                    <span class="inline-flex items-center px-4 rounded-l-xl border-t-2 border-b-2 border-l-2 border-gray-200 bg-gray-100 text-gray-600 text-base font-mono">+91</span>
+                    <input type="tel" id="phone" required maxlength="10" minlength="10" pattern="\d{10}" class="flex-1 block w-full rounded-r-xl border-2 border-gray-200 p-3 focus:border-[#00A389] focus:ring-2 focus:ring-teal-200">
+                </div>
+                <p id="phoneError" class="text-red-500 text-sm mt-1 hidden">Phone number must be exactly 10 digits.</p>
+            </div>
+            <div class="flex items-center justify-between">
+                <div class="w-1/3">
+                    <label for="age" class="block text-base font-medium text-gray-700">Age</label>
+                    <input type="number" id="age" required min="1" max="120" class="mt-1 block w-full border-2 border-gray-200 rounded-xl shadow-inner p-3 focus:border-[#00A389] focus:ring-2 focus:ring-teal-200">
+                </div>
+                <div class="flex items-start w-2/3 pl-4 pt-4">
+                    <input id="privacy" type="checkbox" required class="h-5 w-5 text-teal-text border-gray-400 rounded mt-1 focus:ring-[#00A389]">
+                    <label for="privacy" class="ml-3 block text-base text-gray-600">
+                        I agree to the <a href="#" class="text-teal-text font-semibold hover:underline">Privacy Policy</a>.
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 px-4 rounded-xl shadow-xl text-white text-xl font-bold green-cta transition duration-300 ease-in-out transform hover:-translate-y-0.5 focus:ring-4 focus:ring-teal-300">
+                Enter Arogya Mitra
+            </button>
+        </form>
+    </div>
+
+    <script>
+        let selectedLang = null;
+        
+        document.querySelectorAll('#languageSelectorContainer div').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.lang-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedLang = card.getAttribute('data-lang');
+                document.getElementById('langError').classList.add('hidden');
+            });
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!selectedLang) {
+                document.getElementById('langError').classList.remove('hidden');
+                return;
+            }
+            if (document.getElementById('phone').value.length !== 10) {
+                document.getElementById('phoneError').classList.remove('hidden');
+                return;
+            } else {
+                document.getElementById('phoneError').classList.add('hidden');
+            }
+
+            localStorage.setItem('arogya_mitra_lang', selectedLang);
+            window.location.href = 'dashboard.html'; 
+        });
+    </script>
+</body>
+</html>
